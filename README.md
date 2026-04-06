@@ -54,6 +54,34 @@ class JobOffer(BaseModel):
    ```bash
    uv run main.py
    ```
+## Working example:
+```bash
+Sending url: https://justjoin.it/job-offer/netguru-junior-mid-python-developer---freelance-warszawa-python
+to the JinaAI API for Markdown conversion...
+
+Markdown analysis by gemma-4-E2B-it-Q4_K_M.gguf:latest
+Final JSON:
+{
+  "title": "Junior Python Developer - Freelance",
+  "company": "Netguru",
+  "requirements": [
+    "English fluency (at least B2)",
+    "Python + Javascript/Typescript.",
+    "AI Tooling like Cursor, Claude code, Copilot, ChatGPT / Gemini for day to day work.",
+    "Ideal Candidate:AI-Savvy: Not necessarily AI researcher, but a developer who actively uses AI tools to code faster and better.",
+    "Solid foundations in software engineering principles.",
+    "Language-agnostic mindset.",
+    "Familiarity with modern frontend or backend development.",
+    "High learning speed and coachability.",
+    "Interest in AI-assisted coding as a learning and productivity tool.",
+    "Technical education and/or exposure to demanding programming contests (e.g. ICPC, Google Code Jam–style competitions, national or university-level programming Olympiads).",
+    "AI fluency is not required at this level — curiosity and responsible use are."
+  ],
+  "salary_range": "27 USD Net per hour - B2B"
+}
+
+Scraping finished, saving results to results.txt file...
+```
 
 ## Roadmap
 - **Fully Local Workflow:** Integrate a local HTML-to-Markdown converter to remove dependency on JinaAI API.
