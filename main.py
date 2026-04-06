@@ -3,7 +3,7 @@ from ai_parser import extract_data, ai_model_name
 from models import JobOffer
 
 def main():
-    url = "https://justjoin.it/job-offer/netguru-junior-mid-python-developer---freelance-warszawa-python"
+    url = "url_to_scrape"
     selected_pydantic_schema_model = JobOffer
 
     print(f"Sending url: {url}\nto the JinaAI API for Markdown conversion...")
