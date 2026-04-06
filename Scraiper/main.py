@@ -1,6 +1,33 @@
-def main():
-    print("Hello from scraiper!")
+from fetcher import fetch_markdown
+from ai_parser import extract_data, ai_model_name
+from models import JobOffer
 
+def main():
+    url = "url_to_scrape"
+    selected_pydantic_schema_model = JobOffer
+
+    print(f"Sending url: {url}\n to the JinaAI API for Markdown conversion...")
+    try:
+        markdown_text = fetch_markdown(url)
+    except Exception as e:
+        print(f"An error occured while downloading data from JinaAI API: {e}")
+        return
+
+    print(f"Commencing Markdown analysis by {ai_model_name}")
+    try:
+        result_srt = (extract_data(markdown_text, selected_pydantic_schema_model)
+                      .model_dump_json(indent=2))
+
+
+        print(f"Final JSON:")
+        print(result_srt)
+        print(f"Scraping finished, saving results to file...")
+        with open("results.txt", "w") as file:
+            file.write(result_srt)
+
+
+    except Exception as e:
+        print(f"AI analysis failed: {e}")
 
 if __name__ == "__main__":
     main()
