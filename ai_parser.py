@@ -2,7 +2,7 @@ import instructor
 from openai import OpenAI
 from openai.types.chat import ChatCompletionMessageParam, ChatCompletionSystemMessageParam, ChatCompletionUserMessageParam
 from pydantic import BaseModel
-from typing import Type, TypeVar
+from typing import TypeVar
 
 ai_model_name = "gemma-4-E2B-it-Q4_K_M.gguf:latest"
 T = TypeVar('T', bound=BaseModel)
@@ -12,7 +12,8 @@ client = instructor.from_openai(
     mode=instructor.Mode.JSON
 )
 
-def extract_data(text: str, response_model: Type[T]) -> T:
+
+def extract_data(text: str, response_model: type[T]) -> T:
     system_msg: ChatCompletionSystemMessageParam = {
         "role": "system",
         "content": "You are a precise data extractor. Return ONLY data that matches the schema, without any additional text."
